@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://tehila-owner.devanaudi.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://tehila-owner.devanaudi.workers.dev https://www.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#12302d">
+<meta name="theme-color" content="#0e3a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tehila Owner">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -14,11 +14,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div id="app"><p class="loading">Opening Tehila Owner…</p></div>
+<div id="app"><p class="loading"><img src="icon-192.png" alt="" width="72" height="72"><br>Opening Tehila Owner</p></div>
 <noscript>Tehila Owner needs JavaScript. Turn it on in your browser settings.</noscript>
 <script src="app.js"></script>
+<script src="manage.js"></script>
 </body>
 </html>
