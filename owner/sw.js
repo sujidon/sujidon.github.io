@@ -1,5 +1,5 @@
 // Keeps the app's own files, so it opens without internet, and shows alerts sent by Tehila.
-const CACHE = "tehila-owner-6";
+const CACHE = "tehila-owner-8";
 const FILES = ["./", "app.js", "manage.js", "app.css", "schibsted.woff2", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys()

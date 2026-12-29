@@ -83,7 +83,7 @@ async function collect(shop) {
   for (const [id, answer] of answers) {
     const w = shop.waiting.find((x) => x.id === id);
     if (w && w.action === "stock.count") { finishCount(id, answer); }
-    else if (w) news.push({ ok: answer.ok, text: `${w.label}: ${answer.message || (answer.ok ? "done." : "not done.")}` });
+    else if (w) news.push({ ok: answer.ok, text: `${w.label}${w.order ? `, reference ${w.order.ref}` : ""}: ${answer.message || (answer.ok ? "done." : "not done.")}` + (!answer.ok && w.order?.opened ? " If you already sent it to the supplier, make this order again so Tehila has it." : "") });
     forget(shop, id);
   }
   shop.waiting = (shop.waiting || []).filter((w) => Date.now() - w.at < 3 * 864e5); saveShops();
@@ -91,23 +91,27 @@ async function collect(shop) {
 function waitingNotes() {
   const shop = shopNow(), notes = news.map((n) => h("p.note" + (n.ok ? ".good" : ""), { role: "status" }, n.text, h("button.link", { type: "button", onclick() { news = news.filter((x) => x !== n); render(); } }, "Close")));
   for (const w of (shop.waiting || []).filter((x) => !x.watched && x.action !== "stock.count")) notes.push(h("p.note", { role: "status" }, `${w.label}: waiting for Tehila on the pharmacy's computer. It is done when that computer is on.`,
+    w.order && catalogue ? h("button.link", { type: "button", onclick: () => orderWaiting(w) }, "Send to the supplier") : null,
     h("button.link", { type: "button", async onclick() {
-      try { const r = await call("/v1/command/cancel", { token: shop.token, body: { id: w.id } }); if (r.cancelled) forget(shop, w.id); else await collect(shop); } catch (error) { news.push({ ok: false, text: error.message }); }
+      try { const r = await call("/v1/command/cancel", { token: shop.token, body: { id: w.id } }); if (r.cancelled) { forget(shop, w.id); if (w.order?.opened) await say("Order cancelled", "You opened the message for this order. If you sent it, tell the supplier not to deliver."); } else await collect(shop); } catch (error) { news.push({ ok: false, text: error.message }); }
       render();
     } }, "Cancel it")));
   return notes;
 }
 
+/** No figures for a while: the computer is off or has no internet. */
+const computerQuiet = () => !!figures && Date.now() - Date.parse(figures.at) > 35 * 60000;
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 /** Ask Tehila and wait for its answer. Returns the answer, or null when it is still waiting and will be reported later. */
-async function ask(action, args, label, { quiet = false } = {}) {
+async function ask(action, args, label, { quiet = false, order = null } = {}) {
   for (;;) {
     const used = action === "pin.set" || action.startsWith("alerts.") ? "" : await getPin();
     if (used === null) return { ok: false, cancelled: true, message: "" };
     const shop = shopNow(), id = await send(action, args, label, used), entry = shop.waiting.find((w) => w.id === id);
+    if (order) entry.order = order;
     entry.watched = true; const box = quiet ? null : busyBox(label); let answer = null;
     try {
-      for (const start = Date.now(); Date.now() - start < 90000 && !answer && !(box && box.left);) {
+      for (const start = Date.now(); Date.now() - start < (order && computerQuiet() ? 6000 : 90000) && !answer && !(box && box.left);) {
         await pause(Date.now() - start < 12000 ? 1200 : 2500);
         try { answer = (await answersFor(shop, [id])).get(id) || null; } catch { /* no internet for a moment */ }
       }
@@ -421,20 +425,27 @@ function newOrderPage() {
   who.input.addEventListener("change", () => { d.supplier = who.input.value; keep(); render(); });
   const when = field("Expected delivery (optional)", { type: "date", value: d.expected, min: todayKey() }); when.input.addEventListener("change", () => { d.expected = when.input.value; keep(); });
   const name = known.get(String(d.supplier))?.[1], has = new Set(d.items.map((i) => i.id));
-  const fits = catalogue.suggest.filter(([id, , last]) => !has.has(id) && products.has(id) && (!name || !last || last === name));
-  const put = (p, quantity) => { if (!d.items.some((i) => i.id === p.id)) d.items.push({ id: p.id, quantity: String(quantity || ""), cost: String(p.cost / 100) }); keep(); };
+  const low = catalogue.suggest.filter(([id]) => !has.has(id) && products.has(id)), sells = new Set((catalogue.prices || []).filter((x) => String(x[1]) === String(d.supplier)).map((x) => x[0]));
+  const fits = low.filter(([id, , last]) => !name || !last || last === name || sells.has(id)), others = low.filter((x) => !fits.includes(x));
+  // Each supplier has their own price, so the cost follows the supplier until somebody types another.
+  const lastPrices = (id) => (catalogue.prices || []).filter((x) => x[0] === id);
+  const usual = (p) => String((lastPrices(p.id).find((x) => String(x[1]) === String(d.supplier))?.[2] ?? p.cost) / 100);
+  for (const i of d.items) if (i.auto !== undefined && i.cost === i.auto) i.cost = i.auto = usual(products.get(i.id));
+  const cheaper = (i) => { const best = lastPrices(i.id)[0], mine = amount(i.cost); return best && String(best[1]) !== String(d.supplier) && known.has(String(best[1])) && (mine === null || best[2] < cents(mine)) ? `${known.get(String(best[1]))[1]} last charged KES ${(best[2] / 100).toLocaleString("en-KE", { minimumFractionDigits: 2 })}` : ""; };
+  const put = (p, quantity) => { if (!d.items.some((i) => i.id === p.id)) { const cost = usual(p); d.items.push({ id: p.id, quantity: String(quantity || ""), cost, auto: cost }); } keep(); };
   const total = h("b", {}), sum = () => { total.textContent = money(d.items.reduce((s, i) => s + (amount(i.quantity) || 0) * (amount(i.cost) || 0) * 100, 0)); }; sum();
   const alert = h("p", { role: "alert" });
   return [h("button.link.back", { type: "button", onclick() { view = null; render(); } }, icon("back"), "Back to orders"),
     h("section", {}, h("h2", {}, "New order"), who.row, h("button.link", { type: "button", onclick: addSupplier }, "Add a supplier"), when.row),
     h("section", {}, h("h2", {}, "Products"),
       fits.length ? h("button.plain", { type: "button", onclick() { for (const [id, quantity] of fits) put(products.get(id), quantity); render(); } }, `Add ${count(fits.length, "suggested product")}`) : null,
+      others.length ? h("button.link", { type: "button", onclick() { for (const [id, quantity] of others) put(products.get(id), quantity); render(); } }, `Add ${count(others.length, "low product")} you buy from others`) : null,
       h("div.two", {}, h("button.plain", { type: "button", onclick: () => scan("Scan products to order", async ({ code }) => { const p = byCode(code); if (p) await quantitySheet(p, put); else await unknownCode(code, (x) => quantitySheet(x, put)); return true; }) }, "Scan"),
         h("button.plain", { type: "button", onclick: () => pickProduct("Add a product", async (p) => { await quantitySheet(p, put); render(); }) }, "Find by name")),
       d.items.map((item) => {
         const p = products.get(item.id), q = field("Quantity", { inputmode: "decimal", value: item.quantity }), c = field("Unit cost, KES", { inputmode: "decimal", value: item.cost });
         q.input.addEventListener("input", () => { item.quantity = q.input.value; keep(); sum(); }); c.input.addEventListener("input", () => { item.cost = c.input.value; keep(); sum(); });
-        return h("div.product", {}, h("div.top", {}, h("span", {}, p.name, h("small", {}, `${number.format(p.stock)} in stock, reorder at ${number.format(p.reorder)}` + (p.onOrder ? `, ${number.format(p.onOrder)} on order` : ""))),
+        return h("div.product", {}, h("div.top", {}, h("span", {}, p.name, h("small", {}, `${number.format(p.stock)} in stock, reorder at ${number.format(p.reorder)}` + (p.onOrder ? `, ${number.format(p.onOrder)} on order` : "")), cheaper(item) ? h("small", {}, cheaper(item)) : null),
           h("button.link", { type: "button", "aria-label": "Remove " + p.name, onclick() { d.items = d.items.filter((i) => i !== item); keep(); render(); } }, "Remove")), h("div.two", {}, h("div", {}, q.row), h("div", {}, c.row)));
       }), d.items.length ? h("div.row", {}, h("span", {}, "Total"), h("span", {}, total)) : h("p.lead", {}, "No products yet.")),
     h("section", {}, alert, h("button.primary", { type: "button", async onclick() {
@@ -446,11 +457,13 @@ function newOrderPage() {
       const supplier = known.get(String(d.supplier));
       if (!await sure("Save this order?", `${count(items.length, "product")} from ${supplier[1]}, ${total.textContent} in total.`, "Save order")) return;
       try {
-        const answer = await ask("order.create", { supplier: supplier[0], items, expected: d.expected || null, notes: "" }, `Order for ${supplier[1]}`);
+        // The supplier may get the message before Tehila numbers the order, so the phone gives it a reference that Tehila keeps too.
+        const order = { supplier: supplier[0], ref: orderRef(), items: d.items.map((i) => [i.id, i.quantity]) };
+        const answer = await ask("order.create", { supplier: supplier[0], items, expected: d.expected || null, notes: `Phone order ${order.ref}` }, `Order for ${supplier[1]}`, { order });
         if (answer && !answer.ok) { alert.textContent = answer.message; return; }
         const lines = d.items.map((i) => `${i.quantity} x ${products.get(i.id).name}`);
         shopNow().draft = null; saveShops(); view = null; render();
-        if (answer) orderSaved(answer, supplier, lines);
+        if (answer) orderSaved(answer, supplier, lines); else { const w = (shopNow().waiting || []).find((x) => x.order?.ref === order.ref); if (w) orderWaiting(w); }
       } catch (error) { alert.textContent = error.message; }
     } }, "Save order"), h("button.plain", { type: "button", async onclick() { if (!d.items.length || await sure("Drop this order?", "The products you added are removed.", "Drop it")) { shopNow().draft = null; saveShops(); view = null; render(); } } }, "Drop order"))];
 }
@@ -462,11 +475,20 @@ const quantitySheet = (p, put) => new Promise((done) => {
   });
   box.onclose = done; f.input.focus();
 });
+const orderRef = () => { const letters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; return "T" + [...crypto.getRandomValues(new Uint8Array(4))].map((n) => letters[n % letters.length]).join(""); };
+const orderText = (supplier, number, lines) => `Hello ${supplier[1]}, this is ${shopNow().name}. Please supply order ${number}:\n${lines.join("\n")}`;
+const sendButtons = (supplier, message, opened) => [
+  h("a.primary", { href: `https://wa.me/${supplierPhone(supplier[2])}?text=${encodeURIComponent(message)}`, target: "_blank", rel: "noopener noreferrer", onclick: () => { opened?.(); } }, "Send on WhatsApp"),
+  h("button.plain", { type: "button", async onclick(e) { opened?.(); try { await navigator.clipboard.writeText(message); e.target.textContent = "Copied"; } catch { e.target.textContent = "Could not copy"; } } }, "Copy the order")];
 function orderSaved(answer, supplier, lines) {
-  const message = `Hello ${supplier[1]}, this is ${shopNow().name}. Please supply order ${answer.number}:\n${lines.join("\n")}`, phone = supplierPhone(supplier[2]);
-  sheet("Order saved", [h("p", {}, answer.message + " Now send it to the supplier. Prices are not included in the message."),
-    h("a.primary", { href: `https://wa.me/${phone}?text=${encodeURIComponent(message)}`, target: "_blank", rel: "noopener noreferrer" }, "Send on WhatsApp"),
-    h("button.plain", { type: "button", async onclick(e) { try { await navigator.clipboard.writeText(message); e.target.textContent = "Copied"; } catch { e.target.textContent = "Could not copy"; } } }, "Copy the order")]);
+  sheet("Order saved", [h("p", {}, answer.message + " Now send it to the supplier. Prices are not included in the message."), sendButtons(supplier, orderText(supplier, answer.number, lines))]);
+}
+/** The computer is off: the supplier can have the order now, and Tehila saves it later. */
+function orderWaiting(w) {
+  const supplier = catalogue.suppliers.find((x) => x[0] === w.order.supplier), lines = w.order.items.filter(([id]) => products.has(id)).map(([id, quantity]) => `${quantity} x ${products.get(id).name}`);
+  if (!supplier || lines.length !== w.order.items.length) return say("The list has changed", "Tehila's product list has changed since this order. Look at the order in Tehila before you send it.");
+  sheet("Send the order now", [h("p", {}, "The pharmacy's computer has not answered, but you can already send this order to the supplier. Tehila saves it when the computer comes on within 2 days, and this phone then tells you."),
+    h("p.lead", {}, `The order's reference is ${w.order.ref}. Prices are not included in the message.`), sendButtons(supplier, orderText(supplier, w.order.ref, lines), () => { w.order.opened = true; saveShops(); })]);
 }
 function addSupplier() {
   const name = field("Supplier name", { maxlength: "80" }), phone = field("Phone (optional)", { type: "tel", maxlength: "30" });
@@ -564,14 +586,14 @@ function accountPage() {
   const go = (name, title, small, action) => h("button.item.go", { type: "button", onclick: action }, h("span.who", {}, icon(name), h("span", {}, title, small ? h("small", {}, small) : null)), icon("chevron"));
   const old = figures && Date.now() - Date.parse(figures.at) > 7 * 864e5;
   return [
-    h("section.person", {}, h("i.big-me", {}, (account?.email || shop.name).slice(0, 1).toUpperCase()), h("div", {}, h("h2", {}, shop.ref ? account.email : shop.name), h("p.lead", {}, shop.ref ? "Signed in to your Tehila account" : manages ? "Connected with a code, as Admin" : "Connected with a code, to look only"))),
+    h("section.person", {}, h("i.big-me", {}, (account?.email || shop.name).slice(0, 1).toUpperCase()), h("div", {}, h("h2", {}, shop.ref ? account.email : shop.name), h("p.lead", {}, shop.ref ? (account.google ? "Signed in with Google" : "Signed in to your Tehila account") : manages ? "Connected with a code, as Admin" : "Connected with a code, to look only"))),
     account ? null : h("section", {}, h("h2", {}, "Use an account instead of codes"), h("p.lead", {}, "Sign in with your email address and password on this phone, or on any other."), h("button.primary", { type: "button", onclick() { problem = ""; startScreen(); } }, "Sign in")),
     h("section", {}, h("h2", {}, shops.length > 1 ? "Pharmacies" : "Pharmacy"), shops.map((s, i) => h("button.item.go", { type: "button", onclick: () => chooseShop(i) }, h("span.who", {}, icon("shop"), h("span", {}, s.name, s.ref || !account ? null : h("small", {}, "Connected with a code"))), i === current && shops.length > 1 ? icon("check") : icon("chevron")))),
     h("section", {}, h("h2", {}, "This phone"),
       manages ? go("bell", "Alerts" + (shops.length > 1 ? ` from ${shop.name}` : ""), shop.alerts ? "On: " + chosenAlerts.join(", ") : "Off", chooseAlerts) : null,
       manages ? go("lock", "Change PIN", "Asked for before you change anything", () => choosePin(true)) : null,
       isInstalled() ? null : go("save", "Install the app", "Give it its own icon", install),
-      shop.ref ? go("key", "Change password", "For your phones and the computer", changePassword) : null,
+      shop.ref ? go("key", account.google ? "Set a password" : "Change password", account.google ? "To sign in with a password as well as Google" : "For your phones and the computer", changePassword) : null,
       manages ? null : h("p.small", {}, "This phone can only look. To count stock, order and manage staff, sign in to the pharmacy's Tehila account.")),
     h("section", {}, h("h2", {}, "More"),
       go("phone", "Add a pharmacy with a code", "", () => { problem = ""; startScreen("", "", true); }),
@@ -611,7 +633,7 @@ async function sendPassword(email, password) {
 }
 function dropPharmacy(shop) {
   const f = field("Your account password", { type: "password", autocomplete: "current-password" });
-  formSheet(`Remove ${shop.name}?`, [h("p.lead", {}, "It leaves your account on every phone. The records on its computer are not touched."), f.row], "Remove it", async () => {
+  formSheet(`Remove ${shop.name}?`, [h("p.lead", {}, "It leaves your account on every phone. The records on its computer are not touched." + (account.google ? " If you have only used Google, set a password first." : "")), f.row], "Remove it", async () => {
     const { login, auth } = await accountParts(account.email, f.input.value);
     try { await call("/v1/account/drop", { token: account.token, body: { login, auth, ref: shop.ref } }); } catch (error) { return accountError(error).message; }
     await syncAccount(); tab = "today"; await openSaved(); render(); refresh();

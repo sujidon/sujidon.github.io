@@ -158,15 +158,46 @@ function accountError(error) {
   return error;
 }
 async function signIn(address, password) {
-  const email = address.trim().toLowerCase(), { login, auth, wrap } = await accountParts(email, password);
-  let result; try { result = await call("/v1/account/signin", { body: { login, auth, name: phoneName() } }); } catch (error) { throw accountError(error); }
+  const email = address.trim().toLowerCase();
+  return openAccount(email, await accountParts(email, password));
+}
+async function openAccount(email, { login, auth, wrap }, google = false) {
+  let result; try { result = await call("/v1/account/signin", { body: { login, auth, name: phoneName() } }); }
+  catch (error) { throw google && error.status === 403 ? new Error(`Tehila on the pharmacy's computer is no longer connected to ${email}. There, open Settings, then Phone App, and connect Google again.`) : accountError(error); }
   adopt();
   if (account) call("/v1/account/signout", { token: account.token, body: {} }).catch(() => {});
-  account = { token: result.token, key: btoa(String.fromCharCode(...await unseal(wrap, result.wrapped, "tehila-account-key-1"))), email }; saveAccount();
+  account = { token: result.token, key: btoa(String.fromCharCode(...await unseal(wrap, result.wrapped, "tehila-account-key-1"))), email, google }; saveAccount();
   await usePharmacies(result.pharmacies);
   current = 0; figures = null; catalogue = null; tab = "today"; problem = "";
   navigator.storage?.persist?.().catch(() => {});
 }
+// ----- Continue with Google. What opens the account is kept in the owner's own Google account, in an area only Tehila
+// can read. This phone fetches it from there directly; the Tehila server never gets it.
+const GOOGLE_ID = "";
+const GOOGLE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
+function goToGoogle() {
+  const state = hex(crypto.getRandomValues(new Uint8Array(16)));
+  save("google", { state, at: Date.now() });
+  location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: GOOGLE_ID, redirect_uri: location.origin + location.pathname, response_type: "token",
+    scope: GOOGLE_SCOPE, state, prompt: "select_account", include_granted_scopes: "false" }));
+}
+async function backFromGoogle(answer) {
+  const asked = load("google", null); save("google", null);
+  if (!asked || asked.state !== answer.get("state") || Date.now() - asked.at > 15 * 60000) throw new Error("That Google sign-in is out of date. Press Continue with Google again.");
+  if (answer.get("error")) throw new Error(answer.get("error") === "access_denied" ? "You did not give permission, so you are not signed in." : "Google could not sign you in. Try again.");
+  if (!(answer.get("scope") || "").split(" ").includes(GOOGLE_SCOPE)) throw new Error("Tehila needs the permission on Google's page. Try again and tick the box.");
+  const token = answer.get("access_token");
+  const drive = async (path) => {
+    let r; try { r = await fetch("https://www.googleapis.com/drive/v3/" + path, { headers: { Authorization: "Bearer " + token } }); } catch { throw new Error("No internet connection. Try again."); }
+    if (!r.ok) throw new Error("Google could not answer. Try again in a few minutes."); return r.json();
+  };
+  const { user } = await drive("about?fields=user(emailAddress)"), email = user.emailAddress.toLowerCase();
+  const { files } = await drive("files?" + new URLSearchParams({ q: "name='tehila-account.json'", spaces: "appDataFolder", fields: "files(id)", orderBy: "modifiedTime desc" }));
+  if (!files?.length) throw new Error(`${email} is not connected to a Tehila account yet. In Tehila on the pharmacy's computer, open Settings, then Phone App, and create your account with Google or press Connect Google.`);
+  const kept = await drive(`files/${encodeURIComponent(files[0].id)}?alt=media`);
+  await openAccount(email, { login: kept.login, auth: kept.auth, wrap: new Uint8Array(kept.wrap.match(/../g).map((x) => parseInt(x, 16))) }, true);
+}
+
 /** Makes the list of pharmacies match the account. Pharmacies connected with a code stay as they are. */
 async function usePharmacies(list) {
   const shop = shops[current], next = [];
@@ -231,8 +262,8 @@ function signInScreen(message, back) {
       button.disabled = true; button.textContent = "Signing in…";
       try { await signIn(email.value, password.value); save("email", account.email); render(); refresh(); }
       catch (error) { alert.textContent = error.message; button.disabled = false; button.textContent = "Sign in"; }
-    } }, h("label", { for: "email" }, "Email address"), email, h("label", { for: "password" }, "Password"), h("div.secret", {}, password, see), alert, button, back),
-    h("div.help", {}, h("details", {}, h("summary", {}, h("span", {}, "I do not have an account yet")), h("p", {}, "Make one on the pharmacy's computer: open Tehila, go to Settings, then Phone App, and press Create a Tehila Account.")),
+    } }, h("label", { for: "email" }, "Email address"), email, h("label", { for: "password" }, "Password"), h("div.secret", {}, password, see), alert, button, GOOGLE_ID ? [h("div.or", {}, h("span", {}, "Or")), h("button.plain.google", { type: "button", onclick: goToGoogle }, "Continue with Google")] : null, back),
+    h("div.help", {}, h("details", {}, h("summary", {}, h("span", {}, "I do not have an account yet")), h("p", {}, "Make one on the pharmacy's computer: open Tehila, sign in, then go to Settings, Phone App, and press Create a Tehila Account.")),
       h("details", {}, h("summary", {}, h("span", {}, "I forgot my password")), h("p", {}, "On a phone that is still signed in, tap your letter at the top right, then Change password. You need your PIN. Or ask another Admin to reset your password in Tehila on the pharmacy's computer.")),
       h("button.link", { type: "button", onclick: () => startScreen("", "", true) }, "I was given a code")));
 }
@@ -627,6 +658,11 @@ addEventListener("pageshow", (e) => { if (e.persisted) refresh(); });
 addEventListener("storage", (e) => { if (e.key === "tehila-owner-shops" && !document.querySelector("dialog") && adopt()) openSaved().then(() => { render(); refresh(); }); });
 navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data === "news") refresh(); }); // a sale alert came in
 async function begin() {
+  if (/^#(?=.*\bstate=)(access_token|error|state|token_type)/.test(location.hash)) {
+    const answer = new URLSearchParams(location.hash.slice(1)); history.replaceState(null, "", location.pathname); // the key must not stay in the address
+    await openSaved(); show(h("p.loading", {}, "Signing in…"));
+    try { await backFromGoogle(answer); render(); return refresh(); } catch (error) { browserIsFine = true; return startScreen(error.message); }
+  }
   const code = location.hash.startsWith("#pair=") ? cleanCode(location.hash) : "";
   if (code) history.replaceState(null, "", location.pathname);
   await openSaved();
