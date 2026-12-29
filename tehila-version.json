@@ -1,1 +1,5 @@
-{"version": "1.3.3", "download": "https://github.com/sujidon/sujidon.github.io/releases/latest", "notes": "Import any product or stock list, automatic product codes, and the 1.3.2 stability and speed fixes."}
+{
+  "version": "1.5.0",
+  "download": "https://github.com/sujidon/sujidon.github.io/releases/latest",
+  "notes": "Phone app for the owner: sign in with a Tehila account to see sales as they happen, charts, stock takes, orders and staff."
+}
