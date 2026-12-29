@@ -1,0 +1,16 @@
+{
+  "name": "Tehila Owner",
+  "short_name": "Tehila Owner",
+  "description": "See how your pharmacy is doing, from anywhere.",
+  "id": "/owner/",
+  "start_url": "/owner/",
+  "scope": "/owner/",
+  "display": "standalone",
+  "background_color": "#0e3a33",
+  "theme_color": "#0e3a33",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
