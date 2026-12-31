@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tehila, pharmacy software for Kenya</title>
+<meta name="claude:search" content="Website for Tehila, a Windows app for pharmacies in Kenya. It shows pictures of the app, the owner's phone app, how to contact the maker. Deep green and white.">
+<meta name="description" content="Sell medicines, count stock, track expiry dates and take M-PESA on your Windows computer. See your sales on your phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Tehila, pharmacy software for Kenya">
+<meta property="og:description" content="Sell medicines, count stock and take M-PESA. See your sales on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sujidon.github.io/">
+<meta property="og:image" content="https://sujidon.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sujidon.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E3A33'/%3E%3Cpath d='M15 17h34v8H36v23h-8V25H15z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Playfair;src:url(files/06a761ae30.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Inter;src:url(files/1957594af4.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Schibsted;src:url(files/3e252ee0e1.woff2) format("woff2");font-weight:400 900;font-display:swap}
+/* Tehila design language: names and values from its tokens */
+:root{color-scheme:light;--canvas:#fff;--surface:#F6F8F6;--ink:#14302A;--ink-muted:#50655F;--line:#DCE4E1;--control-line:#6f837d;--brand:#17705F;--brand-hover:#105446;--on-brand:#fff;--brand-tint:#e6f0ed;--deep:#0C2F29;--on-deep:#F4F1E8;--mist:#B9D0C9;--hair:rgb(244 241 232/.22);
+ --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--shadow-2:0 0 2px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.14);--shadow-raised:0 0 2px rgb(0 0 0/.12),0 4px 8px rgb(0 0 0/.14);--shadow-16:0 0 2px rgb(0 0 0/.12),0 8px 16px rgb(0 0 0/.14);
+ --serif:Playfair,Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",system-ui,sans-serif;--ease-enter:cubic-bezier(0,0,0,1);--ease-state:cubic-bezier(.33,0,.67,1);--edge:20px;--gap:48px}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))}
+main{flex:1}h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img,svg{display:block;max-width:100%}button{font:inherit}a{color:inherit}.nb{white-space:nowrap}
+.wrap{width:100%;max-width:1400px;margin-inline:auto;padding-inline:var(--edge)}
+.skip{position:absolute;left:12px;top:-80px;background:var(--canvas);color:var(--ink);padding:12px 18px;z-index:40}.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}.hero :focus-visible,footer :focus-visible{outline-color:var(--on-deep)}h1:focus{outline:0}
+/* words and pictures cannot be highlighted or dragged; the phone number and email can still be copied */
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}img,svg,a{-webkit-user-drag:none}.number,a[href^="mailto:"],input{-webkit-user-select:text;user-select:text}
+
+/* type */
+h1,.h2,.h3{font-family:var(--serif);font-weight:400;text-wrap:balance;font-variant-numeric:lining-nums}h1{font-size:36px;line-height:42px;letter-spacing:.016em}.h2{font-size:30px;line-height:36px;letter-spacing:.008em}.h3{font-size:24px;line-height:30px;letter-spacing:.008em}
+.h4{font:600 17px/24px var(--sans)}.muted{color:var(--ink-muted)}.lead{color:var(--ink-muted);font-size:18px;line-height:29px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border:1px solid transparent;border-radius:var(--radius-sm);background:var(--brand);color:var(--on-brand);font:600 15px/20px var(--sans);text-decoration:none;cursor:pointer;transition:background-color .1s var(--ease-state),border-color .1s var(--ease-state)}.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn.on{background:var(--on-deep);color:var(--deep)}.btn.line{background:none;border-color:var(--control-line);color:var(--ink)}
+.link{display:inline-flex;align-items:center;min-height:44px;color:var(--brand);font-weight:600;text-decoration:none}
+
+/* header: one calm line. On a phone the menu is a slim bar at the bottom, in reach of a thumb */
+.bar{position:relative;z-index:20;background:var(--canvas);border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font:600 22px/28px Schibsted,var(--sans);letter-spacing:-.025em;text-decoration:none;margin-right:auto}.logo svg{width:30px;height:30px;flex:none}
+.menu{position:fixed;inset:auto 0 0;z-index:20;display:flex;background:var(--canvas);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom,0)}
+.menu a{display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;color:var(--ink-muted);font-size:12.5px;line-height:15px;text-decoration:none}.menu svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.menu a[aria-current]{color:var(--brand);font-weight:600}
+.js .page:not(.on){display:none}
+
+/* opening picture: the only deep green besides the footer */
+.hero{position:relative;overflow:clip;background:linear-gradient(#0D332C,#123F36 60%);color:var(--on-deep)}.hero .wrap{padding-top:36px}.say p{font-size:18px;line-height:29px;margin-top:16px;color:#D6E3DE}.go{margin-top:24px}.go .btn{width:100%}
+.hero picture{display:block}.hero picture img{width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}.wide{display:none}
+
+/* slides */
+.slides{padding-block:var(--gap) 0}.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding:2px var(--edge) 4px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.slide{flex:none;width:calc(100% - 28px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);overflow:hidden;text-decoration:none}
+.slide .words{display:block;padding:24px 22px 10px}.slide .h3,.slide .note{display:block}.slide .note{color:var(--ink-muted);margin-top:8px}.slide .link{margin-top:4px}
+.shot{position:relative;display:block;flex:1;min-height:330px;background:var(--brand-tint);overflow:hidden}.shot.sell{display:none}.shot.hand img{position:absolute;top:24px;left:50%;width:236px;height:auto;transform:translateX(-50%);border:6px solid #10231f;border-bottom:0;border-radius:30px 30px 0 0}.shot.keep{display:grid;place-items:center;padding:24px}.shot.keep svg{width:100%;max-width:360px;stroke:var(--brand)}
+.steer{max-width:1400px;margin:16px auto 0;padding-inline:var(--edge)}.turns{display:flex;justify-content:flex-end;gap:8px}.steer button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--control-line);border-radius:50%;background:none;color:var(--ink);cursor:pointer}.steer svg{width:36px;height:36px}.steer button:disabled{opacity:.35;cursor:default}
+
+/* small pictures of the app, drawn for a phone */
+.mini p{margin:0}.mini{display:block;margin:0 16px;padding:14px 16px;background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-2);font-size:15px;line-height:21px}.slide .mini{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--brand-tint);padding:18px 22px 22px;flex:1}.mini .mh{display:block;color:var(--ink-muted);font-size:14px;margin-bottom:4px}
+.mini li,.mini .mr{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.slide .mini .mr{border-color:#C6D9D3}.mini .ml{display:block}.mini li span,.mini .mr>span{color:var(--ink-muted);font-size:14px}.mini b{display:block;color:var(--ink);font-size:15px;font-weight:500}.mini em{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini .mt{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--brand);color:#fff;font-size:16px;font-weight:600}.mini .mt span{font-weight:400;font-size:15px;color:#fff}.mini .go2{justify-content:center}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin:10px 0 12px}.bars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12.5px;line-height:18px;color:var(--ink-muted)}.bars i{display:block;background:#A9D3C6;border-radius:3px 3px 0 0;margin-bottom:5px}.bars .top i{background:var(--brand)}
+
+/* picture and words, swapping sides */
+.feature{display:grid;gap:22px;margin-top:var(--gap)}.feature{margin-inline:calc(var(--edge)*-1);gap:6px}.feature>div{padding-inline:var(--edge)}
+/* the photo has no box: its edges melt into the white page */
+.feature img{width:100%;height:auto;--v:linear-gradient(transparent,rgb(0 0 0/.3) 9%,#000 26%,#000 62%,rgb(0 0 0/.35) 86%,transparent);-webkit-mask-image:var(--v);mask-image:var(--v)}.feature p{color:var(--ink-muted);margin-top:10px}.feature .link{margin-top:4px}
+.photo{display:flex;align-items:flex-start;min-height:250px;margin-top:var(--gap);padding:26px 24px;border-radius:var(--radius-lg);background:#659a79 url(files/4799f421fc.webp) 66% 50%/cover;color:var(--deep)}
+#home .last{padding-bottom:var(--gap)}
+
+/* features */
+.inner{padding-block:34px var(--gap)}.tabs{display:none}.js .tabs{display:flex;gap:8px;margin:20px calc(var(--edge)*-1) 0;padding:2px var(--edge);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:22px;background:var(--canvas);color:var(--ink-muted);font:500 15px/20px var(--sans);cursor:pointer}.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.panel{padding-top:22px}.js .panel:not(.on){display:none}.row .text{padding:0}.row p{color:var(--ink-muted);margin-top:10px}.row .mini .mh{margin-top:0}.row .mini .mt{margin-top:8px;color:#fff}.row .ticks{display:none}.row{display:grid;gap:22px}.row>.mini{margin:0}.row>.stage[data-zoom]{display:none}
+.stage{position:relative;display:block;background:var(--brand-tint);border-radius:var(--radius-lg);overflow:hidden}.stage .cap{font-size:14px;line-height:20px;padding:0 18px 18px;margin:0}
+.turn{padding:22px 16px 16px}.old{width:88%;padding:14px 16px;background:repeating-linear-gradient(#FBF8EC 0 31px,#D9DECF 31px 32px);color:#2b3a35;font:400 15px/32px var(--sans);white-space:pre-wrap;border-radius:2px;box-shadow:var(--shadow-2);transform:rotate(-1.5deg)}.new2{position:relative;margin-top:-10px;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-raised);overflow-x:auto}.new2 table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:20px}.new2 th{text-align:left;font-weight:500;color:var(--ink-muted)}.new2 th,.new2 td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.new2 .n{text-align:right;font-variant-numeric:tabular-nums}.new2 td:nth-child(2){white-space:normal}.new2 th:first-child,.new2 td:first-child{display:none}
+.under{display:none}.cards{display:grid;gap:12px}.card{background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-2);padding:20px}.card p{color:var(--ink-muted);margin-top:4px}
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:var(--radius-md);background:var(--brand-tint);margin-bottom:14px}.ico svg{width:32px;height:32px;fill:none;stroke:var(--brand);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* phone app */
+.owner{display:grid;gap:24px}.owner .lead{margin-top:14px}.owner .pic{overflow:hidden;border-radius:var(--radius-lg);aspect-ratio:1300/1118;position:relative;background:#113D34}.owner .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.points{margin-top:24px}
+
+/* safety */
+.map{display:grid;gap:12px;margin-top:24px}.pc{background:var(--brand-tint);border-radius:var(--radius-lg);padding:22px}.pc ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:10px}.pc li{border-top:1px solid #C6D9D3;padding:10px 0;font-size:15px;line-height:21px}.wire{display:none}.end2{background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);padding:20px 22px}.end2 p{color:var(--ink-muted);margin-top:6px}
+.facts{display:grid;gap:18px;margin-top:36px}.facts>div{border-top:1px solid var(--line);padding-top:16px}.facts p{color:var(--ink-muted);margin-top:4px}
+
+/* price */
+.start .lead{margin-top:12px}.plans{display:grid;gap:12px;margin-top:24px}.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-2);padding:18px 20px}.plan .sum{font:400 30px/36px var(--serif);font-variant-numeric:lining-nums;white-space:nowrap;grid-area:1/2/3/3}.plan small{font:500 14px/1 var(--sans)}.plan .per{color:var(--ink-muted);font-size:15px}.plan .save{color:var(--brand);font-weight:600;font-size:15px}.plan .choose{justify-self:end;margin-bottom:-8px}.plan.best{border:2px solid var(--brand);background:var(--brand-tint)}.plan.best .per{color:#3E544D}
+.terms{color:var(--ink-muted);font-size:15px;line-height:23px;margin-top:14px}.free{margin-top:var(--gap);background:var(--brand-tint);border-radius:var(--radius-lg);overflow:hidden}.free>div{padding:24px 22px}.free p{color:#3E544D;margin-top:10px}.free .btn{width:100%;margin-top:20px}.free .fine{font-size:14px;line-height:21px;margin-top:14px}
+.banner{width:100%;height:210px;object-fit:cover;object-position:80% 50%}
+.steps{counter-reset:s;margin-top:18px}.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding:18px 0}.steps .ico{margin:0}.steps .h4::before{content:counter(s) ". ";color:var(--brand)}.steps p{color:var(--ink-muted);margin-top:2px}.how{margin-top:var(--gap)}
+
+/* closing call and footer, on deep green */
+footer{background:var(--deep);color:var(--on-deep)}footer .wrap{padding-block:44px 28px}.close p{margin-top:8px;color:#D6E3DE}.close .btn{width:100%;margin-top:20px}
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.reach a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid rgb(244 241 232/.4);border-radius:var(--radius-sm);font-weight:600;font-size:15px;text-decoration:none}.reach svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.reach b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 20px;margin-top:32px;border-top:1px solid var(--hair);padding-top:14px;color:var(--mist);font-size:14px}.base .logo{color:var(--on-deep);font-size:19px;margin:0}.base .logo svg{width:26px;height:26px}.base p{order:3;width:100%}.base a:not(.logo){white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
+
+/* larger picture, and the order form */
+dialog{border:0;padding:0;background:none;color:var(--ink)}dialog::backdrop{background:rgb(6 26 22/.8)}#big{max-width:min(96vw,1500px)}#big div{overflow:auto}#big img{border-radius:var(--radius-md);max-height:84vh;width:auto;margin:auto}#big .btn{display:flex;margin:18px auto 0;background:var(--on-deep);color:var(--deep)}
+#order{width:min(94vw,470px);max-height:94vh;overflow-y:auto;background:var(--canvas);border-radius:var(--radius-lg);box-shadow:var(--shadow-16);padding:clamp(22px,5vw,36px)}#order .chosen{color:var(--brand);font-weight:600;margin-top:4px}#order label{display:block;font:600 15px/20px var(--sans);margin-top:14px}#order label span{font-weight:400;color:var(--ink-muted)}
+#order input{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:1px solid var(--control-line);border-radius:var(--radius-sm);background:#fff;color:var(--ink);font:400 16px/1.2 var(--sans)}#order input:focus-visible{outline:2px solid var(--brand);outline-offset:1px}#order input[aria-invalid=true]{border-color:#A63A2B}#order .hint{color:var(--ink-muted);font-size:14px;line-height:21px;margin-top:7px}#order .wrong{color:#A63A2B;font-size:15px;margin-top:12px}#order .wrong:empty{display:none}#order .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#order .acts .btn:first-child{flex:1 1 220px}#order .acts+.hint{margin-top:14px}
+
+/* computers and tablets */
+@media(min-width:521px){
+ :root{--edge:clamp(28px,4.6vw,64px);--gap:clamp(52px,6vw,80px)}body{padding-bottom:0}.wide{display:inline}
+ h1{font-size:clamp(32px,3.6vw,40px);line-height:1.15}.h2{font-size:clamp(26px,2.9vw,32px);line-height:1.19}.h3{font-size:clamp(21px,2.1vw,24px);line-height:1.25}.lead{font-size:clamp(17px,1.7vw,20px);line-height:1.6}
+ nav{min-height:68px}.menu{position:relative;inset:auto;border:0;padding:0;gap:clamp(16px,3vw,40px)}.menu .only,.menu svg{display:none}.menu a{flex:none;min-height:68px;font-size:clamp(14.5px,1.5vw,16px);line-height:24px;color:var(--ink-muted)}.menu a[aria-current]{color:var(--brand);font-weight:400}.menu::after{content:"";position:absolute;left:0;bottom:-1px;width:var(--w,0);height:2px;background:var(--brand);transform:translateX(var(--x,0));transition:transform .2s var(--ease-state),width .2s var(--ease-state)}.menu.jump::after{transition:none}
+ .hero{display:flex;align-items:center;min-height:max(47vw,410px);background:#0F3630}.hero .wrap{position:relative;z-index:1;padding-block:40px}.say{max-width:36.5vw}.say h1{font-size:clamp(25px,4.1vw,52px);line-height:1.16}.say p{font-size:clamp(15px,1.7vw,19px);line-height:1.6;margin-top:clamp(14px,1.8vw,24px)}.go{margin-top:clamp(20px,2.4vw,34px)}.go .btn{width:auto}
+ .hero picture{position:absolute;inset:auto 0 0}.hero picture img{-webkit-mask:linear-gradient(transparent,#000 20%);mask:linear-gradient(transparent,#000 20%)}
+ .slide{width:min(90%,1160px);flex-direction:row;height:clamp(300px,37vw,470px)}.slide .words{flex:0 0 37%;align-self:center;padding:24px 14px 24px clamp(22px,3.4vw,52px)}.slide .mini{display:none}.shot{min-height:0}.shot.sell{display:block}.shot.sell img{position:absolute;left:clamp(16px,2.4vw,36px);top:clamp(18px,2.6vw,40px);width:calc(100% - clamp(16px,2.4vw,36px));max-width:none;height:auto;border-radius:var(--radius-md) 0 0 0;box-shadow:var(--shadow-16)}.shot.hand img{top:clamp(18px,2.6vw,40px);width:clamp(204px,25vw,318px)}.track{gap:20px}
+ .feature{--side:max(var(--edge),calc((100vw - 1400px)/2 + var(--edge)));width:100vw;margin-inline:calc(50% - 50vw);grid-template-columns:minmax(0,56fr) minmax(0,44fr);align-items:center;gap:0}.feature.swap{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}.feature>div{padding:0 var(--side) 0 clamp(8px,1.5vw,28px)}.feature.swap>div{padding:0 clamp(8px,1.5vw,28px) 0 var(--side)}.feature.swap img{order:2}
+ .feature img{height:clamp(300px,40vw,620px);object-fit:cover;--h:linear-gradient(to right,#000 42%,rgb(0 0 0/.72) 60%,rgb(0 0 0/.28) 80%,transparent);--v:linear-gradient(transparent,rgb(0 0 0/.35) 10%,#000 28%,#000 72%,rgb(0 0 0/.35) 90%,transparent);-webkit-mask-image:var(--h),var(--v);-webkit-mask-composite:source-in;mask-image:var(--h),var(--v);mask-composite:intersect}.feature.swap img{--h:linear-gradient(to left,#000 42%,rgb(0 0 0/.72) 60%,rgb(0 0 0/.28) 80%,transparent)}
+ .photo{align-items:center;min-height:clamp(210px,26vw,340px);padding:clamp(28px,4.6vw,72px);background-position:50% 50%}.photo .h2{font-size:clamp(32px,3.6vw,44px)}
+ .inner{padding-block:clamp(34px,4vw,60px) var(--gap)}
+ .js .tabs{position:relative;gap:clamp(16px,3vw,40px);margin:clamp(12px,1.6vw,22px) 0 0;padding:0;border-bottom:1px solid var(--line)}.tabs button,.tabs button[aria-selected=true]{min-height:52px;padding:0;border:0;border-radius:0;background:none;color:var(--ink-muted);font-size:clamp(15px,1.5vw,16px)}.tabs button[aria-selected=true]{color:var(--brand)}.tabs::after{content:"";position:absolute;left:0;bottom:0;width:var(--w,0);height:2px;background:var(--brand);transform:translateX(var(--x,0));transition:transform .2s var(--ease-state),width .2s var(--ease-state)}
+ .panel{padding-top:clamp(22px,2.8vw,40px)}.js .deck{display:grid}.js .deck>.panel{grid-area:1/1;display:grid;min-width:0}.js .panel:not(.on){visibility:hidden}
+ .row{grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:clamp(20px,3.4vw,56px);align-items:center}.row>.mini{display:none}.row .ticks{display:block;margin-top:16px}.ticks li{border-top:1px solid var(--line);padding:9px 0;line-height:23px}.row>.stage[data-zoom]{display:block;height:clamp(330px,40vw,560px);cursor:zoom-in}.stage[data-zoom] img{position:absolute;left:clamp(16px,2.4vw,36px);top:clamp(18px,2.6vw,40px);width:calc(100% - clamp(16px,2.4vw,36px));max-width:none;height:auto;min-height:100%;object-fit:cover;object-position:0 0;border-radius:var(--radius-md) 0 0 0;box-shadow:var(--shadow-16)}
+ .turn{padding:clamp(20px,2.6vw,36px)}.old{width:62%}.new2{margin:-26px 0 0 8%}.new2 th:first-child,.new2 td:first-child{display:table-cell}.stage .cap{padding-inline:clamp(20px,2.6vw,36px)}.under{display:block;margin-top:14px}.cap{color:var(--ink-muted);font-size:14px;line-height:22px}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}.card{padding:clamp(18px,1.9vw,24px)}
+ .owner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}.points{margin-top:clamp(28px,4vw,56px)}
+ .map{grid-template-columns:minmax(0,5fr) clamp(44px,6vw,90px) minmax(0,7fr);gap:14px 0;margin-top:clamp(24px,3vw,44px);align-items:center}.pc{grid-row:1/3;align-self:stretch;padding:clamp(22px,2.6vw,36px)}.pc ul{grid-template-columns:1fr}.pc li{font-size:16px;line-height:24px;padding:12px 0}.wire{display:flex;align-items:center;color:var(--brand)}.wire::before,.wire::after{content:"";flex:1;border-top:1px solid #8DB5A9}.wire svg{flex:none;width:22px;height:22px;margin:0 6px}.end2{padding:clamp(18px,2vw,28px)}
+ .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:var(--gap)}
+ .plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:clamp(24px,3vw,40px)}.plan{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2.2vw,32px)}.plan .sum{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:12px 0 4px}.plan .save{margin-top:12px}.plan .choose{margin-top:auto;padding-top:10px;margin-bottom:-6px}
+ .free{display:grid;grid-template-columns:1fr 1fr}.free>div{align-self:center;padding:clamp(24px,3.4vw,52px)}.free .btn{width:auto}.banner{order:2;height:100%;min-height:280px;object-position:88% 50%}
+ .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,64px);margin-top:clamp(28px,3.4vw,48px)}.steps li{grid-template-columns:60px minmax(0,1fr);padding:22px 0}.ico{width:60px;height:60px}.ico svg{width:36px;height:36px}
+ footer .wrap{padding-block:clamp(44px,5vw,72px) 24px}.close{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 32px}.close .btn{width:auto;margin:0;grid-area:1/2/3/3}
+ .reach{display:flex;gap:clamp(20px,3vw,40px);margin-top:18px}.reach a{border:0;font-weight:400;font-size:16px;color:var(--on-deep);text-decoration:underline transparent;text-underline-offset:5px}.reach a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.reach b{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-weight:400}
+ .base{flex-wrap:nowrap;margin-top:clamp(32px,4vw,56px);gap:20px}.base p{order:0;width:auto;margin-right:auto}.base .logo{margin-right:0}
+}
+@media(min-width:521px) and (max-width:860px){.js .deck{display:block;min-height:400px}.js .panel:not(.on){display:none!important}.row{align-items:start}.say .btn,.free .btn{padding-inline:15px;gap:8px}.cards:not(.points){grid-template-columns:1fr 1fr}.turn{padding:18px 14px 14px}.old{width:94%;font-size:14px;line-height:26px;padding:10px 14px;background:repeating-linear-gradient(#FBF8EC 0 25px,#D9DECF 25px 26px)}.new2{margin:-14px 0 0}.new2 table{font-size:12.5px;line-height:17px}.new2 th,.new2 td{padding:8px 7px}.new2 th:nth-child(3),.new2 td:nth-child(3){display:none}}
+@media(min-width:1201px){.hero{min-height:clamp(560px,46vw,760px)}.hero picture{inset:0}.hero picture img{height:100%;object-fit:cover;object-position:50% 60%}.say{max-width:min(37vw,560px)}}
+@media(max-width:350px){.menu a{font-size:11.5px}h1{font-size:32px;line-height:38px}}
+@media(hover:hover){.btn:hover{background:var(--brand-hover)}.btn.on:hover{background:#fff}.btn.line:hover{background:var(--brand-tint)}.menu a:hover,.tabs button:hover{color:var(--brand)}.tabs button[aria-selected=true]:hover{color:var(--brand)}.link:hover,.slide:hover .link{text-decoration:underline;text-underline-offset:5px}.reach a:hover{text-decoration-color:currentColor}.steer button:hover:not(:disabled){background:var(--brand-tint)}}
+@media(hover:hover) and (max-width:520px){.tabs button[aria-selected=true]:hover{color:#fff}}
+
+/* movement: each page comes in once when it opens; nothing plays by itself or follows the scroll */
+@keyframes m-rise{from{opacity:0;transform:translateY(16px)}}@keyframes m-fade{from{opacity:0}}
+.js .page.on .m-rise{animation:m-rise .4s var(--ease-enter) both}.js .page.on .m-pic{animation:m-fade .4s .1s var(--ease-state) both}.js .page.on .m-stagger>*{animation:m-rise .4s var(--ease-enter) both}.js .page.on .m-stagger>:nth-child(2){animation-delay:.1s}.js .page.on .m-stagger>:nth-child(3){animation-delay:.2s}.js .page.on .m-stagger>:nth-child(n+4){animation-delay:.3s}.js .page.on .m-2{animation-delay:.1s}
+dialog[open]{animation:m-fade .2s var(--ease-state)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html:not(.js) .panel{padding-top:32px}html:not(.js) .menu a[aria-current]{text-decoration:underline}
+.menu a.shut,.menu a.shut:hover{color:#6f837d;opacity:.6;cursor:default}.btn.shut,.btn.shut:hover{background:transparent;border-color:rgb(244 241 232/.5);color:var(--on-deep);cursor:default}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+
+<header class="bar"><nav class="wrap" aria-label="Main">
+ <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0E3A33"/><path d="M15 17h34v8H36v23h-8V25H15z" fill="#fff"/></svg>Tehila</a>
+ <div class="menu"><a class="only" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500V19a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#features"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg><span>Features</span></a><a href="#phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.200"/><path d="M11 18h2"/></svg><span>Phone app</span></a><a href="#safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 5 6v5.500c0 4.300 2.900 7.400 7 9 4.100-1.600 7-4.700 7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/></svg><span>Safety</span></a><a class="shut" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8z"/><path d="M8.200 8.200h.01"/></svg><span>Price</span></a></div>
+</nav></header>
+<main id="content">
+<div class="page on" id="home">
+<section class="hero">
+ <div class="wrap">
+   <div class="say m-rise">
+    <h1>Run your whole pharmacy, and check it from your phone</h1>
+    <p>Sell medicines, count stock, track expiry dates and take <span class="nb">M-PESA</span>. <span class="wide">No internet? Keep selling and record payments. <span class="nb">M-PESA</span> prompts need internet.</span></p>
+    <div class="go"><a class="btn on shut" aria-disabled="true">Coming soon</a></div>
+   </div>
+ </div>
+ <picture class="m-pic"><source media="(max-width:520px)" srcset="files/72ef710a4a.webp" width="1200" height="1032"><img src="files/81598d730f.webp" width="2200" height="1238" alt="Tehila on a computer and a phone, standing on a pharmacy counter beside two medicine bottles. Both screens show the same sample pharmacy's sales."></picture>
+</section>
+<section class="slides" aria-roledescription="carousel" aria-label="More about Tehila">
+ <div class="track m-stagger" id="track">
+  <a class="slide" href="#features" draggable="false"><span class="words"><strong class="h3">See the features</strong><span class="note">You sell, receive deliveries and track expiry dates. You start with the stock list you already have.</span><span class="link">Open features</span></span>
+   <span class="mini" aria-hidden="true"><span class="mh">Sale cart</span><span class="ml"><span class="mr"><span><b>Panadol 500mg Tablet</b>10 tab</span><em>50.00</em></span><span class="mr"><span><b>Amoxil 500mg Capsule</b>21 cap</span><em>315.00</em></span><span class="mr"><span><b>Benylin 100ml Syrup</b>1 bottle</span><em>550.00</em></span></span><span class="mt"><span>Total</span>KES 915.00</span></span>
+   <span class="shot sell"><img loading="lazy" src="files/f7945e5dd5.webp" width="1300" height="1024" alt="" draggable="false"></span></a>
+  <a class="slide" href="#phone" draggable="false"><span class="words"><strong class="h3">Follow it on your phone</strong><span class="note">You see today's sales and get alerts when you are away from the shop.</span><span class="link">Open phone app</span></span>
+   <span class="shot hand"><img src="files/7af7ef7376.webp" width="560" height="840" alt="" draggable="false"></span></a>
+  <a class="slide" href="#safety" draggable="false"><span class="words"><strong class="h3">Keep your records safe</strong><span class="note">Tehila keeps your records on your computer. You can also keep locked backups in your own Google Drive.</span><span class="link">Open safety</span></span>
+   <span class="shot keep"><svg viewBox="0 0 330 150" fill="none" stroke="#17705F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="20" width="126" height="80" rx="7"/><path d="M69 100v20M44 122h50M24 42h52M24 56h36M24 70h44"/><path d="M132 60h40M218 60h34" stroke-dasharray="3 6"/><g stroke="#0C2F29" stroke-width="1.8"><rect x="178" y="54" width="34" height="27" rx="5"/><path d="M185 54v-8a10 10 0 0 1 20 0v8M195 65v6"/></g><path d="M270 100h34a20 20 0 0 0 3-39.800A28 28 0 0 0 253 55a23 23 0 0 0 4 45z"/></svg></span></a>
+ </div>
+ <div class="steer"><div class="turns"><button type="button" id="back" aria-label="Previous slide"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20.500 12-6 6 6 6"/></svg></button><button type="button" id="on" aria-label="Next slide"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.500 12 6 6-6 6"/></svg></button></div></div>
+</section>
+<div class="wrap last">
+ <section class="feature"><img src="files/6d3ab8139a.webp" width="920" height="600" alt="Pharmacy shelves full of medicine"><div><h2 class="h2">Know what is on every shelf</h2><p>Tehila counts your stock as you sell. You see what runs low and what expires soon.</p><a class="link" href="#features" data-tab="t-expiry">See expiry and stock</a></div></section>
+ <section class="photo"><h2 class="h2">Less paper.<br>More care.</h2></section>
+ <section class="feature swap"><img loading="lazy" src="files/b5e772fb84.webp" width="920" height="630" alt="Four brown medicine bottles on a white shelf"><div><h2 class="h2">Start with the list you have</h2><p>Bring in your stock list from Excel, Word or a text file. Tehila gives every product a code.</p><a class="link" href="#features" data-tab="t-list">See how it works</a></div></section>
+</div>
+</div>
+<div class="page" id="features">
+<section class="day"><div class="wrap inner">
+ <h1 class="m-rise">From opening to closing</h1>
+ <div class="tabs m-rise m-2" role="tablist" aria-label="Features"><button type="button" role="tab" id="t-sell" aria-controls="p-sell">Sell</button><button type="button" role="tab" id="t-receive" aria-controls="p-receive">Receive</button><button type="button" role="tab" id="t-expiry" aria-controls="p-expiry">Expiry</button><button type="button" role="tab" id="t-list" aria-controls="p-list">Your list</button><button type="button" role="tab" id="t-reports" aria-controls="p-reports">Reports</button><button type="button" role="tab" id="t-more" aria-controls="p-more">More</button></div>
+ <div class="deck m-rise m-2">
+ <div class="panel" role="tabpanel" id="p-sell" aria-labelledby="t-sell"><div class="row"><div class="text"><h2 class="h3">Sell at the counter</h2><p>Scan the pack or type part of the name. Tehila picks the batch that expires first. If you have a printer, it prints the receipt. To send M-PESA prompts, first connect your own till or PayBill. Some numbers cannot be connected.</p><ul class="ticks"><li>Take cash, M-PESA, card, or part of each</li><li>Hold a sale while a customer fetches money</li><li>Sell on credit and see who owes you</li></ul></div>
+  <div class="mini"><p class="mh">Sale cart</p><ul><li><span><b>Panadol 500mg Tablet</b>10 tab</span><em>50.00</em></li><li><span><b>Amoxil 500mg Capsule</b>21 cap</span><em>315.00</em></li><li><span><b>Benylin 100ml Syrup</b>1 bottle</span><em>550.00</em></li></ul><p class="mt"><span>Total</span>KES 915.00</p></div>
+  <a class="stage" href="#features" data-zoom><img loading="lazy" src="files/f7945e5dd5.webp" width="1300" height="1024" alt="Tehila's Point of Sale page: a search box, a cart with three medicines and a total of KES 915"></a></div></div>
+ <div class="panel" role="tabpanel" id="p-receive" aria-labelledby="t-receive"><div class="row"><div class="text"><h2 class="h3">Receive a delivery</h2><p>Enter the supplier and invoice number once. Then add each item's quantity, expiry date and batch number.</p><ul class="ticks"><li>Type 08/2028, as it is on the pack</li><li>Tehila fills in the last buying price</li><li>Tehila warns you if you enter an invoice twice</li></ul></div>
+  <div class="mini"><p class="mh">Invoice INV-4471</p><ul><li><span><b>Panadol</b>Expires Aug 2028, batch PN2281</span><em>200</em></li><li><span><b>Amoxil</b>Expires Nov 2027, batch AX1190</span><em>100</em></li><li><span><b>Benylin</b>Expires Mar 2028, batch BN9</span><em>24</em></li></ul><p class="mt go2">Receive 3 items</p></div>
+  <a class="stage" href="#features" data-zoom><img loading="lazy" src="files/f2a9c08ebc.webp" width="1300" height="726" alt="Receiving a delivery in Tehila: supplier, invoice number and a list of three items with expiry dates and batch numbers"></a></div></div>
+ <div class="panel" role="tabpanel" id="p-expiry" aria-labelledby="t-expiry"><div class="row"><div class="text"><h2 class="h3">See what expires before it does</h2><p>Tehila lists what expires soon and what that stock is worth, so you know what to sell first.</p><ul class="ticks"><li>Tehila stops you selling an expired batch</li><li>You see what is running low</li><li>You order from that same list</li></ul></div>
+  <div class="mini"><p class="mh">Expires soon</p><ul><li><span><b>Amoxil</b>28 Feb 2027</span><em>1,500 left</em></li><li><span><b>Augmentin</b>28 Feb 2027</span><em>1,500 left</em></li><li><span><b>Benylin</b>28 Feb 2027</span><em>1,452 left</em></li><li><span><b>Brufen</b>28 Feb 2027</span><em>241 left</em></li></ul></div>
+  <a class="stage" href="#features" data-zoom><img loading="lazy" src="files/6dae3abad2.webp" width="1300" height="1024" alt="Tehila's Expiry Management page listing batches, their expiry dates and the value of the stock"></a></div></div>
+ <div class="panel" role="tabpanel" id="p-list" aria-labelledby="t-list"><div class="row"><div class="text"><h2 class="h3">Bring the list you already have</h2><p>Use your stock list from Excel, Word or a text file, even with no headings. Tehila finds the names and prices, and gives every product a code. You check the result before you save it.</p></div>
+  <div class="stage"><div class="turn">
+  <div class="old" aria-label="A plain list as a pharmacy might keep it">amoxil 500mg caps  8  15<br>PANADOL TABS  3  5<br>ors sachet  12  20<br>Benylin 100ml  380  550<br>zinc tabs 20mg  3  6</div>
+  <div class="new2"><table><thead><tr><th>Code</th><th>Product</th><th class="n">Buying</th><th class="n">Selling</th></tr></thead><tbody>
+   <tr><td>TH-00001</td><td>amoxil 500mg caps</td><td class="n">8.00</td><td class="n">15.00</td></tr><tr><td>TH-00002</td><td>PANADOL TABS</td><td class="n">3.00</td><td class="n">5.00</td></tr><tr><td>TH-00003</td><td>ors sachet</td><td class="n">12.00</td><td class="n">20.00</td></tr><tr><td>TH-00004</td><td>Benylin 100ml</td><td class="n">380.00</td><td class="n">550.00</td></tr><tr><td>TH-00005</td><td>zinc tabs 20mg</td><td class="n">3.00</td><td class="n">6.00</td></tr></tbody></table></div>
+ </div><p class="cap">A sample. First your list, then what Tehila makes from it.</p></div></div></div>
+ <div class="panel" role="tabpanel" id="p-reports" aria-labelledby="t-reports"><div class="row"><div class="text"><h2 class="h3">Know how the business is doing</h2><p>You see sales and gross profit by day, weekday and month. Tehila does the adding up.</p><ul class="ticks"><li>See your best sellers and slow stock</li><li>See what each staff member sold</li><li>See how much came in by cash, M-PESA and card</li></ul></div>
+  <div class="mini"><p class="mh">Sales by month</p><div class="bars" role="img" aria-label="Sample sales by month, rising from about KES 197,000 in June to KES 319,064 in December"><span class=""><i style="height:62%"></i>Jun</span><span class=""><i style="height:71%"></i>Jul</span><span class=""><i style="height:71%"></i>Aug</span><span class=""><i style="height:76%"></i>Sep</span><span class=""><i style="height:78%"></i>Oct</span><span class=""><i style="height:82%"></i>Nov</span><span class="top"><i style="height:100%"></i>Dec</span></div><p class="mt"><span>December so far</span>KES 319,064</p></div>
+  <a class="stage" href="#features" data-zoom><img loading="lazy" src="files/3229b2b18a.webp" width="1300" height="1024" alt="Tehila's Analytics page with charts of sales and gross profit, sales by month and average sales by weekday"></a></div></div>
+ <div class="panel" role="tabpanel" id="p-more" aria-labelledby="t-more"><div class="cards">
+  <div class="card"><h2 class="h4">Prescriptions</h2><p>For prescription medicines, Tehila asks for the patient and doctor, and keeps a register. It never sells a controlled medicine without them.</p></div>
+  <div class="card"><h2 class="h4">Cash up</h2><p>Count the drawer at the end of a shift. Tehila tells you if it is right, over or short.</p></div>
+  <div class="card"><h2 class="h4">Staff logins</h2><p>Each person signs in. Cashiers sell. Only an Administrator changes prices and stock.</p></div>
+  <div class="card"><h2 class="h4">Returns</h2><p>Refund a sale. Tehila keeps the returned medicine apart from the stock you sell.</p></div>
+  <div class="card"><h2 class="h4">Supplier bills</h2><p>You see what you owe each supplier, what is due and what is late.</p></div>
+  <div class="card"><h2 class="h4">Stocktaking</h2><p>Count the shelves with a scanner or a phone. You can keep selling while you count.</p></div>
+ </div></div>
+ </div>
+ <div class="under"><p class="cap" id="cap">These pictures show Tehila itself, with sample data. Press one to see it larger.</p></div>
+</div></section>
+
+</div>
+
+<div class="page" id="phone">
+<section><div class="wrap inner">
+ <div class="owner"><div class="pic m-pic"><img src="files/41ae5c2988.webp" width="1300" height="1118" alt="The phone app on two phones: today's sales against the same day last week, and sales and gross profit over 30 days"></div><div class="m-rise"><h1>Away from the shop, still in charge</h1><p class="lead">You get a phone app with Tehila. Sign in with the same account, and see your pharmacy from anywhere with internet. The figures update while the pharmacy's computer is on and online.</p></div></div>
+ <ul class="cards points m-stagger">
+  <li class="card"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36"/><path d="M11 42V30h6v12M21 42V25h6v17M31 42V20h6v22"/><path class="hi" d="m9 20 10-8 7 4 12-9M31 6.500h7.500V14"/></svg></span><h2 class="h4">Watch your sales</h2><p>Compare today with the same day last week. See profit, best sellers and who sold what.</p></li>
+  <li class="card"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7a12 12 0 0 0-12 12c0 11-4 14-4 16h32c0-2-4-5-4-16A12 12 0 0 0 24 7zM19.500 39.500a4.600 4.600 0 0 0 9 0"/><path class="hi" d="M39 6.500a15 15 0 0 1 4.500 9M9 6.500a15 15 0 0 0-4.500 9"/></svg></span><h2 class="h4">Get alerts</h2><p>Choose every sale, large discounts and refunds, or one summary in the evening. The pharmacy's computer must be on and online to send them.</p></li>
+  <li class="card"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15V9a3 3 0 0 1 3-3h6M33 6h6a3 3 0 0 1 3 3v6M42 33v6a3 3 0 0 1-3 3h-6M15 42H9a3 3 0 0 1-3-3v-6"/><path d="M14 15v5M19 15v5M24 15v5M29 15v5M34 15v5M14 28v5M19 28v5M24 28v5M29 28v5M34 28v5"/><path class="hi" d="M9 24h30"/></svg></span><h2 class="h4">Take action</h2><p>Order from a supplier, count stock with your phone's camera, or block a staff member.</p></li>
+ </ul></div>
+</section>
+
+</div>
+
+<div class="page" id="safety">
+<section><div class="wrap inner"><h1 class="m-rise">Your records stay yours</h1>
+ <div class="map m-rise m-2">
+  <div class="pc"><h2 class="h3">Your computer</h2><ul><li>Sales and stock</li><li>Prescriptions and patients</li><li>Customers and credit</li><li>Suppliers and orders</li></ul></div>
+  <div class="wire"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Locked on the way"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+  <div class="end2"><h2 class="h4">Your own Google Drive</h2><p>Turn on backups, and Tehila saves a locked copy of everything here. We never receive it.</p></div>
+  <div class="wire"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Locked on the way"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+  <div class="end2"><h2 class="h4">Your phone</h2><p>The phone app shows your sales, stock, orders and staff. Tehila locks them before sending, so we cannot read them. It never sends the names of patients or customers.</p></div>
+ </div>
+ <div class="facts">
+  <div><h2 class="h4">If the power goes off</h2><p>Tehila saves every sale as you finish it. Start the computer again and carry on.</p></div>
+  <div><h2 class="h4">If the internet goes down</h2><p>You can still sell, print receipts and receive stock. For M-PESA, type in the customer's code. M-PESA prompts, the phone app and backups need internet.</p></div>
+  <div><h2 class="h4">If the computer is stolen or breaks</h2><p>If you turned on backups, you can restore the last one on another computer. You need your recovery key or Google sign-in, and a new licence key from us.</p></div>
+ </div>
+</div></section>
+
+</div>
+
+</main>
+
+<footer><div class="wrap">
+ <section class="close" aria-labelledby="c-h"><h2 class="h2" id="c-h">See Tehila in your pharmacy</h2><p>Send a message, and we show you how it works.</p><a class="btn on" href="https://wa.me/254781947995"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.800z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-.8.800a4 4 0 0 1-2-2l.8-.8-1-2z"/></svg>Message us on WhatsApp</a></section>
+ <div class="reach"><a class="number" href="tel:+254781947995"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg><span>Call</span><b>+254 781 947 995</b></a><a href="mailto:devanaudi@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span><b>devanaudi@gmail.com</b></a></div>
+ <div class="base"><a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#fff"/><path d="M15 17h34v8H36v23h-8V25H15z" fill="#0E3A33"/></svg>Tehila</a><p>Pharmacy software made in Kenya. Pictures show a sample pharmacy.</p><a href="https://sujidon.github.io/privacy.html">Privacy policy</a></div>
+</div></footer>
+<dialog id="order" hidden><p id="o-plan"></p><button id="o-send" type="button"></button><button id="o-close" type="button"></button></dialog>
+<dialog id="big" aria-label="Larger picture"><div tabindex="0"><img alt=""></div><button class="btn" type="button">Close</button></dialog>
+
+<script>
+{
+ const $ = id => document.getElementById(id);
+
+ // One page at a time. The address keeps the page, so Back, sharing and refresh work.
+ const pages = [...document.querySelectorAll(".page")], site = document.title;
+ const bar = document.querySelector(".bar"), root = document.documentElement;
+ const clear = () => bar.classList.toggle("clear", pages[0].classList.contains("on"));
+ const calm = matchMedia("(prefers-reduced-motion:reduce)");
+ const show = (id, moved) => swap(id, moved);
+ const menu = document.querySelector(".menu");
+ const point = () => {  // the line under the menu slides from the old page to the new one
+  const m = menu.querySelector("[aria-current] span"), put = (k, v) => menu.style.setProperty(k, v + "px"), from0 = !parseFloat(menu.style.getPropertyValue("--w"));
+  if (!m) { put("--w", 0); return; }
+  if (from0) { menu.classList.add("jump"); put("--x", m.offsetLeft); put("--y", m.offsetTop + m.offsetHeight - 1); getComputedStyle(menu, "::after").transform; menu.classList.remove("jump"); }
+  put("--x", m.offsetLeft); put("--y", m.offsetTop + m.offsetHeight - 1); put("--w", m.offsetWidth);
+ };
+ const menuSize = new ResizeObserver(point); [menu, ...menu.children].forEach(e => menuSize.observe(e));
+ const small = matchMedia("(max-width:520px)");
+ const swap = (id, moved) => {
+  const page = pages.find(p => p.id === id) || pages[0];
+  pages.forEach(p => p.classList.toggle("on", p === page));
+  document.querySelectorAll(".menu a").forEach(a => a.hash === "#" + page.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = page === pages[0] ? site : page.querySelector("h1").textContent + " | Tehila";
+  if (moved) { scrollTo({top: 0, behavior: "instant"}); const h = page.querySelector("h1"); h.tabIndex = -1; h.focus({preventScroll: true}); }
+  clear(); point();
+ };
+ document.querySelectorAll('a[href^="#"]:not([data-zoom]):not(.skip)').forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); try { if (location.hash !== a.hash) history.pushState(null, "", a.hash); } catch {} show(a.hash.slice(1), true); }));
+ addEventListener("popstate", () => { if (location.hash !== "#content") show(location.hash.slice(1), true); });
+ swap(location.hash.slice(1), !!location.hash);
+
+ // Slides on the home page: swipe, or the arrows
+ const track = $("track"), slides = [...track.children];
+ const left = i => Math.min(slides[i].offsetLeft - slides[0].offsetLeft, track.scrollWidth - track.clientWidth);
+ const now = () => slides.reduce((best, _, i) => Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft) ? i : best, 0);
+ const mark = () => { const i = now(); $("back").disabled = i === 0; $("on").disabled = i === slides.length - 1; };
+ let glideId = 0;
+ const halt = () => { cancelAnimationFrame(glideId); track.style.scrollSnapType = ""; };
+ const go = i => {  // a quick glide; a touch or the wheel takes over at once
+  halt(); const from = track.scrollLeft, way = left(i) - from; if (calm.matches || Math.abs(way) < 2) { track.scrollLeft = left(i); return; }
+  const time = 380, t0 = performance.now(); track.style.scrollSnapType = "none";
+  const step = t => { const p = Math.min(1, Math.max(0, (t - t0) / time)); track.scrollLeft = from + way * (1 - (1 - p) ** 3); if (p < 1) glideId = requestAnimationFrame(step); else halt(); };
+  glideId = requestAnimationFrame(step);
+ };
+ ["pointerdown", "wheel", "touchstart"].forEach(n => track.addEventListener(n, halt, {passive: true}));
+ slides.forEach((a, i) => a.addEventListener("focus", () => { if (a.matches(":focus-visible")) go(i); }));
+ $("back").onclick = () => go(Math.max(0, now() - 1)); $("on").onclick = () => go(Math.min(slides.length - 1, now() + 1));
+ track.addEventListener("scroll", mark, {passive: true}); addEventListener("resize", mark); mark();
+
+ // The Features tabs move on by themselves. They wait while you point, type or look elsewhere, and stay still for a while after you choose one yourself.
+ const auto = (box, next, every) => {
+  let near = false, wait = 0;
+  ["pointermove", "pointerdown", "touchmove", "wheel", "keydown"].forEach(n => box.addEventListener(n, () => { wait = Math.min(wait, 0); }, {passive: true}));
+  new IntersectionObserver(l => { near = l.at(-1).isIntersecting; wait = 0; }, {threshold: .35}).observe(box.querySelector(".track,.deck"));
+  box.addEventListener("click", e => { if (e.target.closest("button")) wait = -15000; });
+  setInterval(() => {
+   const f = document.activeElement;
+   if (calm.matches || small.matches || !near || document.hidden || $("big").open || (box.contains(f) && f.matches(":focus-visible") && f.tagName !== "H1")) { wait = Math.min(wait, 0); return; }
+   if ((wait += 250) >= every) { wait = 0; next(); }
+  }, 250);
+ };
+
+ // Feature tabs: click, or the arrow keys
+ const tabs = [...document.querySelectorAll("[role=tab]")];
+ const pick = t => tabs.forEach(o => { const on = o === t; o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1; $(o.getAttribute("aria-controls")).classList.toggle("on", on);  if (on) $("cap").style.visibility = $(o.getAttribute("aria-controls")).querySelector("[data-zoom]") ? "" : "hidden"; });
+ const turn = t => { const old = document.querySelector(".panel.on"), to = $(t.getAttribute("aria-controls")); if (old === to) return;
+  
+  pick(t); glide(); strip.scrollTo({left: t.offsetLeft - 40, behavior: calm.matches ? "auto" : "smooth"}); };
+ tabs.forEach((t, i) => { t.onclick = () => turn(t); t.onkeydown = e => {
+  const to = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[e.key];
+  if (to !== undefined) { e.preventDefault(); turn(tabs[to]); tabs[to].focus(); } }; });
+ pick(tabs[0]);
+ const strip = document.querySelector(".tabs"), glide = () => { const t = tabs.find(o => o.tabIndex === 0); strip.style.setProperty("--x", t.offsetLeft + "px"); strip.style.setProperty("--w", t.offsetWidth + "px"); };
+ const sizes = new ResizeObserver(glide); [strip, ...tabs].forEach(t => sizes.observe(t));
+ document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => turn($(a.dataset.tab))));
+ auto(document.querySelector(".day"), () => turn(tabs[(tabs.findIndex(t => t.tabIndex === 0) + 1) % tabs.length]), 8000);
+
+ // Larger pictures
+ const big = $("big");
+ document.querySelectorAll("[data-zoom]").forEach(a => { a.setAttribute("aria-label", "Show a larger picture"); a.onclick = e => { e.preventDefault(); const from = a.querySelector("img"), to = big.querySelector("img"); to.src = from.src; to.alt = from.alt; big.showModal(); }; });
+ big.onclick = e => { if (e.target.tagName !== "IMG") big.close(); };
+
+ // Choosing a plan: the form writes the WhatsApp message. Nothing is saved here or sent anywhere else.
+ const order = $("order"), need = {"o-name": "your name", "o-shop": "the pharmacy's name", "o-town": "your town"}; let plan = "";
+ document.querySelectorAll(".choose").forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || !order.showModal) return;
+  e.preventDefault(); plan = a.dataset.plan; $("o-plan").textContent = plan; $("o-wrong").textContent = ""; Object.keys(need).forEach(k => $(k).removeAttribute("aria-invalid")); order.showModal(); $("o-name").focus(); }));
+ const send = () => {
+  const v = k => $(k).value.replace(/\s+/g, " ").trim(), gone = Object.keys(need).filter(k => !v(k));
+  Object.keys(need).forEach(k => gone.includes(k) ? $(k).setAttribute("aria-invalid", "true") : $(k).removeAttribute("aria-invalid"));
+  if (gone.length) { $("o-wrong").textContent = "Type " + gone.map(k => need[k]).join(", ").replace(/, ([^,]*)$/, " and $1") + "."; $(gone[0]).focus(); return; }
+  const text = ["*Tehila order*", "", "Plan: " + plan, "Name: " + v("o-name"), "Pharmacy: " + v("o-shop"), "Town: " + v("o-town"), "Computer code: " + (v("o-code").toUpperCase() || "I will send it")].join("\n");
+  const url = "https://wa.me/254781947995?text=" + encodeURIComponent(text), w = open(url, "_blank"); if (w) w.opener = null; else location.href = url;
+  order.close();
+ };
+ $("o-send").onclick = send; $("o-close").onclick = () => order.close(); order.onclick = e => { if (e.target === order) { const b = order.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) order.close(); } };
+ order.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); send(); } });
+
+ // Download starts the newest installer directly; if GitHub does not answer, the link opens the download page.
+ fetch("https://api.github.com/repos/sujidon/sujidon.github.io/releases/latest").then(r => r.ok ? r.json() : null).then(r => {
+  const file = r?.assets?.find(f => f.name.endsWith(".exe"));
+  if (file && file.browser_download_url.startsWith("https://github.com/sujidon/")) document.querySelectorAll(".dl").forEach(a => { a.href = file.browser_download_url; });
+ }).catch(() => {});
+}
+</script>
+</body>
+</html>
